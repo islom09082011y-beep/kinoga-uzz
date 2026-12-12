@@ -1,0 +1,30 @@
+import mongoose from 'mongoose';
+export const track = new mongoose.Schema({ label: String, lang: String, url: String }, { _id: false });
+export const source = new mongoose.Schema({ quality: String, url: String }, { _id: false });
+export const contentFields = {
+  code: { type: Number, unique: true, sparse: true, min: 1 },
+  slug: { type: String, unique: true, sparse: true, index: true },
+  likes: { type: Number, default: 0 },
+  dislikes: { type: Number, default: 0 },
+  title: { type: String, required: [true, 'Nomi majburiy'], trim: true, maxlength: 200, index: true },
+  description: { type: String, default: '', maxlength: 5000 },
+  year: { type: Number, min: 1900, max: 2100 },
+  country: { type: String, default: '' },
+  genres: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Genre' }],
+  poster: { type: String, default: '' },
+  banner: { type: String, default: '' },
+  trailer: { type: String, default: '' },
+  audios: [track],
+  subtitles: [track],
+  quality: { type: String, default: '' },
+  ageRating: { type: String, default: '' },
+  imdbRating: { type: Number, min: 0, max: 10 },
+  kinopoiskRating: { type: Number, min: 0, max: 10 },
+  director: { type: String, default: '' },
+  cast: [{ type: String }],
+  isPremium: { type: Boolean, default: false },
+  status: { type: String, enum: ['draft', 'published', 'hidden', 'expired'], default: 'draft', index: true },
+  views: { type: Number, default: 0 },
+  ratingAvg: { type: Number, default: 0 },
+  ratingCount: { type: Number, default: 0 },
+};
